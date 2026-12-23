@@ -10,14 +10,27 @@ function Login() {
   const [error, setError] = useState("");
 
   const handleGoogleLogin = async () => {
+    if (loading) return;
+
     try {
       setLoading(true);
       setError("");
-      await signInWithPopup(auth, googleProvider);
-      navigate("/");
+
+      const result = await signInWithPopup(auth, googleProvider);
+
+      if (result.user) {
+        navigate("/");
+      }
     } catch (err) {
-      console.error(err);
-      setError("Մուտքը չհաջողվեց։ Փորձեք կրկին։");
+      console.error("Google login error:", err);
+
+      if (err.code === "auth/popup-closed-by-user") {
+        setError("Մուտքի պատուհանը փակվել է։ Փորձեք կրկին։");
+      } else if (err.code === "auth/popup-blocked") {
+        setError("Բրաուզերը արգելափակել է մուտքի պատուհանը։");
+      } else {
+        setError("Մուտքը չհաջողվեց։ Փորձեք կրկին։");
+      }
     } finally {
       setLoading(false);
     }
@@ -46,20 +59,27 @@ function Login() {
         <div className="login-card">
           <div className="login-icon">E</div>
           <h2>Մուտք գործել</h2>
+
           <p className="login-description">
             Մուտք գործեք Ձեր Google հաշվի միջոցով։
           </p>
 
           <button
+            type="button"
             className="google-login-btn"
             onClick={handleGoogleLogin}
             disabled={loading}
+            aria-label="Մուտք գործել Google հաշվի միջոցով"
           >
             <span className="google-icon">G</span>
             {loading ? "Մուտք է գործում..." : "Շարունակել Google-ով"}
           </button>
 
-          {error && <p className="login-error">{error}</p>}
+          {error && (
+            <p className="login-error" role="alert">
+              {error}
+            </p>
+          )}
 
           <div className="login-divider">
             <span>Ապահով մուտք</span>
