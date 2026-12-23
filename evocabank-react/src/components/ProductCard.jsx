@@ -1,5 +1,4 @@
-
-import useFavoritesStore from "../store/useFavoritesStore";
+﻿import useFavoritesStore from "../store/useFavoritesStore";
 
 function ProductCard({ id, title, description, image }) {
   const favorites = useFavoritesStore((state) => state.favorites);
@@ -12,14 +11,13 @@ function ProductCard({ id, title, description, image }) {
   return (
     <div className="service-card">
       <button
+        type="button"
         className={`favorite-button ${isFavorite ? "active" : ""}`}
-        onClick={() =>
-          toggleFavorite({ id, title, description, image })
-        }
+        onClick={() => toggleFavorite({ id, title, description, image })}
         aria-label={
           isFavorite
             ? "Հեռացնել ընտրյալներից"
-            : "Ավելացնել ընտրյալներին"
+            : "Ավելացնել ընտրյալների մեջ"
         }
         aria-pressed={isFavorite}
       >
