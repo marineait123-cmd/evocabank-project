@@ -1,8 +1,12 @@
+﻿import { Link } from "react-router-dom";
+
 function Footer() {
   return (
     <footer className="footer">
       <div className="footer-content">
-        <a href="/" className="logo">evoca<span>bank</span></a>
+        <Link to="/" className="logo">
+          evoca<span>bank</span>
+        </Link>
 
         <div>
           <h3>Կապ մեզ հետ</h3>
