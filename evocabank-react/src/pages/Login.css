@@ -61,6 +61,12 @@
   border-radius: 18px;
   box-shadow: 0 10px 35px #00000012;
   text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px #00000018;
 }
 
 .login-icon {
@@ -96,10 +102,19 @@
   background: white;
   cursor: pointer;
   font-size: 15px;
+  transition: background 0.3s, border-color 0.3s, transform 0.2s;
 }
 
 .google-login-btn:hover {
   background: #f5f7fa;
+  border-color: #123b5d;
+  transform: translateY(-2px);
+}
+
+.google-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .google-icon {
@@ -123,6 +138,11 @@
   margin-top: 25px;
   color: #123b5d;
   text-decoration: none;
+  transition: color 0.3s;
+}
+
+.back-home:hover {
+  color: #d39b36;
 }
 
 @media (max-width: 750px) {
