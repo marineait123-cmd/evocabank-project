@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+﻿import { NavLink } from "react-router-dom";
 import useFavoritesStore from "../store/useFavoritesStore";
 
 function Header() {
@@ -11,14 +11,16 @@ function Header() {
           evoca<span>bank</span>
         </NavLink>
 
-       <div className="header-contact">
-  <span>+374 10 605555</span>
-  <span>8444</span>
-  <NavLink to="/login" className="login-header-btn">
-    Մուտք
-  </NavLink>
-  <button>EN</button>
-</div>
+        <div className="header-contact">
+          <span>+374 10 605555</span>
+          <span>8444</span>
+
+          <NavLink to="/login" className="login-header-btn">
+            Մուտք
+          </NavLink>
+
+          <button type="button">EN</button>
+        </div>
       </div>
 
       <nav className="navbar">
@@ -31,7 +33,7 @@ function Header() {
         <NavLink to="/securities">Արժեթղթեր</NavLink>
 
         <NavLink to="/favorites">
-          ♡ Ընտրյալներ ({favorites.length})
+          ♥ Ընտրյալներ ({favorites.length})
         </NavLink>
 
         <NavLink to="/contacts">Կապ</NavLink>
