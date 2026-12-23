@@ -1,5 +1,4 @@
-
-import useFavoritesStore from "../store/useFavoritesStore";
+﻿import useFavoritesStore from "../store/useFavoritesStore";
 import ProductCard from "../components/ProductCard";
 
 function Favorites() {
@@ -15,6 +14,7 @@ function Favorites() {
 
         {favorites.length > 0 && (
           <button
+            type="button"
             className="clear-favorites-btn"
             onClick={clearFavorites}
           >
