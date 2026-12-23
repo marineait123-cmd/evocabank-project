@@ -1,13 +1,27 @@
-﻿import { useState } from "react";
+﻿import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { signInWithPopup } from "firebase/auth";
+import {
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+} from "firebase/auth";
 import { auth, googleProvider } from "../firebase";
 import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const handleGoogleLogin = async () => {
     if (loading) return;
@@ -36,6 +50,19 @@ function Login() {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      setLoading(true);
+      setError("");
+      await signOut(auth);
+    } catch (err) {
+      console.error("Logout error:", err);
+      setError("Դուրս գալը չհաջողվեց։ Փորձեք կրկին։");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="login-page">
       <div className="login-left">
@@ -58,22 +85,56 @@ function Login() {
       <div className="login-right">
         <div className="login-card">
           <div className="login-icon">E</div>
-          <h2>Մուտք գործել</h2>
 
-          <p className="login-description">
-            Մուտք գործեք Ձեր Google հաշվի միջոցով։
-          </p>
+          {user ? (
+            <>
+              <h2>Բարի գալուստ</h2>
 
-          <button
-            type="button"
-            className="google-login-btn"
-            onClick={handleGoogleLogin}
-            disabled={loading}
-            aria-label="Մուտք գործել Google հաշվի միջոցով"
-          >
-            <span className="google-icon">G</span>
-            {loading ? "Մուտք է գործում..." : "Շարունակել Google-ով"}
-          </button>
+              {user.photoURL && (
+                <img
+                  src={user.photoURL}
+                  alt="Օգտատիրոջ նկար"
+                  className="login-user-photo"
+                />
+              )}
+
+              <h3 className="login-user-name">
+                {user.displayName || "Օգտատեր"}
+              </h3>
+
+              <p className="login-description">
+                {user.email}
+              </p>
+
+              <button
+                type="button"
+                className="google-login-btn"
+                onClick={handleLogout}
+                disabled={loading}
+              >
+                {loading ? "Խնդրում ենք սպասել..." : "Դուրս գալ"}
+              </button>
+            </>
+          ) : (
+            <>
+              <h2>Մուտք գործել</h2>
+
+              <p className="login-description">
+                Մուտք գործեք Ձեր Google հաշվի միջոցով։
+              </p>
+
+              <button
+                type="button"
+                className="google-login-btn"
+                onClick={handleGoogleLogin}
+                disabled={loading}
+                aria-label="Մուտք գործել Google հաշվի միջոցով"
+              >
+                <span className="google-icon">G</span>
+                {loading ? "Մուտք է գործում..." : "Շարունակել Google-ով"}
+              </button>
+            </>
+          )}
 
           {error && (
             <p className="login-error" role="alert">

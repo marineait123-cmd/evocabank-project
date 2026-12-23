@@ -158,3 +158,18 @@
     padding: 30px 20px;
   }
 }
+
+.login-user-photo {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 20px auto 10px;
+  border: 3px solid #e8b85b;
+}
+
+.login-user-name {
+  color: #123b5d;
+  margin: 12px 0 5px;
+  font-size: 21px;
+}
